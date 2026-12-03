@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+:root { --win-gray:#c0c0c0; --dark:#404040; --blue:#000080; --teal:#008080; }
+body { margin:0; min-height:100vh; overflow:hidden; font-family:Tahoma, Verdana, sans-serif; font-size:13px; color:#111; background:#008080; }
+button { font:inherit; color:inherit; cursor:pointer; }
+#desktop { position:relative; width:100vw; height:100vh; min-height:480px; background:#008080; overflow:hidden; }
+.desktop-icons { position:absolute; top:12px; left:10px; display:flex; flex-direction:column; gap:12px; z-index:1; }
+.desktop-icon { width:82px; min-height:70px; padding:4px; border:1px solid transparent; background:transparent; color:white; text-shadow:1px 1px #333; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.desktop-icon:hover, .desktop-icon:focus { background:rgba(0,0,128,.35); border:1px dotted white; outline:0; }
+.desktop-icon.locked { opacity:.38; }
+.icon-art { width:34px; height:34px; display:grid; place-items:center; font-size:27px; text-shadow:none; color:#111; background:linear-gradient(135deg,#fff,#aaa); border:2px outset #ddd; }
+.data-icon { color:#000080; }.computer-icon{color:#008080}.shop-icon{font-size:22px}.calc-icon{color:#008000}.defrag-icon{color:#804000}.paint-icon{color:#800080}.recycle-icon{color:#008080}
+.window { position:absolute; z-index:3; min-width:270px; background:var(--win-gray); border:2px solid; border-color:#fff #404040 #404040 #fff; box-shadow:2px 2px 0 rgba(0,0,0,.25); }
+.titlebar { height:25px; padding:3px 4px 3px 7px; background:var(--blue); color:white; display:flex; align-items:center; justify-content:space-between; cursor:move; user-select:none; }
+.window-title { font-weight:bold; display:flex; align-items:center; gap:6px; }
+.tiny-app-icon { font-size:14px; }
+.window-controls { display:flex; gap:3px; }
+.window-controls button { width:19px; height:18px; line-height:12px; padding:0; background:var(--win-gray); border:2px outset #eee; font-weight:bold; }
+.window-controls button:active { border-style:inset; }
+.window-body { padding:15px; }
+.data-body { text-align:center; }
+.eyebrow { margin:0 0 12px; color:#555; font-size:10px; font-weight:bold; letter-spacing:1px; }
+.data-display { padding:12px 8px 8px; margin:0 0 10px; background:#101820; color:#8cff8c; border:3px inset #888; font-family:"Courier New",monospace; font-size:34px; font-weight:bold; overflow-wrap:anywhere; }
+.data-display small { display:block; font-size:10px; letter-spacing:3px; color:#a5cda5; }
+.production-line { display:flex; justify-content:space-around; padding:7px 0 12px; font-size:11px; }
+.generate-button { width:100%; min-height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; background:linear-gradient(#eee,#c8c8c8); border:3px outset #fff; }
+.generate-button:active { border-style:inset; transform:translateY(1px); }
+.button-symbol { font-size:23px; color:#000080; }
+.generate-button small { color:#555; font-size:9px; letter-spacing:1px; }
+.hint { color:#666; font-size:11px; margin:12px 0 0; }
+.upgrade-list { display:flex; flex-direction:column; gap:8px; }
+.upgrade { display:grid; grid-template-columns:1fr auto; gap:4px 10px; padding:9px; background:#d5d5d5; border:2px inset #eee; }
+.upgrade h3 { margin:0; font-size:12px; }.upgrade p { grid-column:1; margin:0; color:#555; font-size:11px; }
+.upgrade button { grid-column:2; grid-row:1 / span 2; align-self:center; min-width:75px; padding:6px; background:#ddd; border:2px outset white; font-size:11px; }
+.upgrade button:disabled { color:#888; cursor:not-allowed; }
+.system-row { display:flex; justify-content:space-between; gap:12px; padding:8px 3px; border-bottom:1px solid #999; }
+.system-row b { text-align:right; }
+.notice { padding:10px; background:#e4e4e4; border:1px inset white; font-weight:bold; }
+.taskbar { position:absolute; z-index:20; bottom:0; left:0; right:0; height:38px; display:flex; align-items:center; gap:7px; padding:4px; background:var(--win-gray); border-top:2px solid white; }
+.start-button { height:29px; padding:2px 9px; display:flex; align-items:center; gap:5px; background:#ddd; border:2px outset white; font-weight:bold; }
+.start-button:active { border-style:inset; }
+.start-mark { color:var(--blue); font-size:17px; }
+.taskbar-divider { height:27px; border-left:1px solid #777; border-right:1px solid white; margin:0 2px; }
+.taskbar-apps { display:flex; flex:1; gap:4px; overflow:hidden; }
+.task-app { max-width:160px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; height:28px; padding:2px 9px; background:#ddd; border:2px outset white; text-align:left; }
+.task-app.active { border-style:inset; background:#c9c9c9; font-weight:bold; }
+.tray { height:28px; min-width:85px; display:flex; align-items:center; justify-content:space-around; padding:0 8px; border:2px inset #eee; font-size:11px; }
+.start-menu { position:absolute; z-index:30; bottom:38px; left:4px; width:205px; padding:4px; background:var(--win-gray); border:2px outset white; box-shadow:2px 2px 4px #333; }
+.start-menu[hidden] { display:none; }
+.start-banner { height:45px; margin-bottom:4px; padding:6px; display:flex; align-items:center; justify-content:space-between; color:white; background:linear-gradient(90deg,#000080,#1084d0); font-size:18px; }
+.start-banner span { font-weight:bold; font-size:23px; }
+.start-menu button { width:100%; padding:8px; border:0; background:transparent; text-align:left; }
+.start-menu button:hover { color:white; background:var(--blue); }
+.start-separator { border-top:1px solid #888; border-bottom:1px solid white; margin:4px 0; }
+.toast { position:absolute; z-index:40; bottom:50px; left:50%; transform:translateX(-50%); padding:8px 13px; color:white; background:#222; border:1px solid #eee; opacity:0; pointer-events:none; transition:opacity .2s; }
+.toast.show { opacity:1; }
+@media (max-width:700px) {
+  .window { left:95px !important; top:35px !important; width:min( calc(100vw - 110px), 430px) !important; max-height:calc(100vh - 90px); overflow:auto; }
+  .desktop-icons { gap:4px; }
+  .desktop-icon { width:76px; min-height:62px; font-size:11px; }
+  .data-display { font-size:27px; }
+}
